@@ -1,0 +1,6 @@
+# คัดลอกเป็น .dev.vars (สร้างอัตโนมัติด้วย `npm run setup`) ห้าม commit ไฟล์ .dev.vars
+ENVIRONMENT=development
+SLIP_PROVIDER=mock
+# base64 ของคีย์สุ่ม 32 ไบต์ ใช้เข้ารหัสรหัสผ่านบัญชีในฐานข้อมูล
+ACCOUNT_ENC_KEY=
+# SLIP_API_KEY=

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+*.log
+
+# Security & build/runtime ignores
+!.env.example
+!.env.sample
+!.env.template
+.open-next/
+.next/
+build/
+.venv/
+__pycache__/
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key

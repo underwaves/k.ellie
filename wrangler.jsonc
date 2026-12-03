@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "svip-ellie",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "svip-ellie",
+      "database_id": "560e5953-59ed-427d-a4f5-ddaeff748f6d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "SLIPS",
+      "bucket_name": "svip-ellie-slips"
+    }
+  ],
+  // ค่าเริ่มต้นเป็น production เสมอ (ห้ามใช้ตัวจำลองตรวจสลิป) ส่วนเครื่องตัวเองตั้งทับใน .dev.vars
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SLIP_PROVIDER": "mock",
+    "RESERVE_MINUTES": "15",
+    "SLIP_RETENTION_DAYS": "30"
+  },
+  // ACCOUNT_ENC_KEY และ SLIP_API_KEY ตั้งด้วย `wrangler secret put` เท่านั้น
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  }
+}
